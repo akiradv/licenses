@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitle">O que cada licença faz?</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f4f6f8;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: #111827;
+      color: #fff;
+      padding: 35px 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .lang-switch {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      display: flex;
+      gap: 8px;
+      background: #1f2937;
+      padding: 5px;
+      border-radius: 999px;
+      border: 1px solid #374151;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: #d1d5db;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: #3b82f6;
+      color: #fff;
+    }
+
+    .lang-btn:hover:not(.active) {
+      background: #374151;
+    }
+
+    header h1 {
+      margin-bottom: 12px;
+      font-size: 2.1rem;
+    }
+
+    header p {
+      color: #d1d5db;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .aviso {
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      color: #7c2d12;
+      max-width: 900px;
+      margin: 25px auto 0;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 30px 20px 70px;
+    }
+
+    .intro {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 25px;
+    }
+
+    .intro h2 {
+      margin-bottom: 10px;
+      font-size: 1.4rem;
+    }
+
+    .intro p {
+      margin-bottom: 10px;
+      color: #374151;
+    }
+
+    .legenda {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .legenda-item {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .legenda-item strong {
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .search-box {
+      margin-bottom: 25px;
+      text-align: center;
+    }
+
+    .search-box input {
+      width: 100%;
+      max-width: 550px;
+      padding: 13px 15px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    .card h2 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-bottom: 14px;
+      font-weight: bold;
+    }
+
+    .permissiva {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .copyleft {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .publico {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .variavel {
+      background: #f3e8ff;
+      color: #6b21a8;
+    }
+
+    .resumo {
+      background: #f9fafb;
+      border-left: 4px solid #9ca3af;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      color: #374151;
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin: 14px 0 8px;
+      color: #111827;
+    }
+
+    .card ul {
+      margin-left: 18px;
+      color: #374151;
+    }
+
+    .card li {
+      margin-bottom: 7px;
+    }
+
+    .tabela {
+      overflow-x: auto;
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .tabela h2 {
+      margin-bottom: 15px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 700px;
+    }
+
+    th, td {
+      border: 1px solid #e5e7eb;
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f9fafb;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px;
+      color: #6b7280;
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: #3b82f6;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .lang-switch {
+        position: static;
+        margin-bottom: 20px;
+        display: inline-flex;
+      }
+      header h1 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="pt">🇧🇷 PT</button>
+      <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    </div>
+
+    <h1 data-i18n="title">O que cada licença faz?</h1>
+    <p data-i18n="subtitle">
+      Este site explica de forma simples o que você pode fazer com códigos
+      ou conteúdos que usam diferentes licenças.
+    </p>
+
+    <div class="aviso">
+      <strong data-i18n="warningTitle">Aviso:</strong>
+      <span data-i18n="warningText">este site é apenas educativo e não substitui aconselhamento jurídico. Se for um caso sério, procure um advogado.</span>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="intro">
+      <h2 data-i18n="introTitle">Como entender as licenças</h2>
+
+      <p data-i18n="intro1">
+        Uma licença diz o que você <strong>pode</strong> ou
+        <strong>não pode</strong> fazer com um código, projeto ou conteúdo.
+      </p>
+
+      <p data-i18n="intro2">
+        Por exemplo: algumas licenças deixam você usar, modificar e até vender.
+        Porém, mesmo assim, você pode precisar manter os créditos do autor
+        e o texto da licença.
+      </p>
+
+      <div class="legenda">
+        <div class="legenda-item">
+          <strong data-i18n="leg1Title">Permissiva</strong>
+          <span data-i18n="leg1Text">Costuma deixar usar quase tudo, inclusive em projetos fechados.</span>
+        </div>
+
+        <div class="legenda-item">
+          <strong data-i18n="leg2Title">Copyleft</strong>
+          <span data-i18n="leg2Text">Se você modificar e distribuir, geralmente precisa manter o código aberto.</span>
+        </div>
+
+        <div class="legenda-item">
+          <strong data-i18n="leg3Title">Domínio público</strong>
+          <span data-i18n="leg3Text">A ideia é liberar ao máximo, quase sem obrigações.</span>
+        </div>
+
+        <div class="legenda-item">
+          <strong data-i18n="leg4Title">Variável</strong>
+          <span data-i18n="leg4Text">Depende da versão da licença, como acontece no Creative Commons.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="search-box">
+      <input
+        type="text"
+        id="busca"
+        data-i18n-placeholder="searchPlaceholder"
+        placeholder="Buscar licença... ex: MIT, GPL, Apache"
+      />
+    </div>
+
+    <section class="cards" id="lista">
+
+      <!-- MIT -->
+      <div class="card">
+        <h2 data-i18n="mit.title">Licença MIT</h2>
+        <span class="tag permissiva" data-i18n="mit.tag">Permissiva</span>
+
+        <div class="resumo">
+          <strong data-i18n="resumoLabel">Resumo simples:</strong>
+          <span data-i18n="mit.summary"> você pode usar, modificar, distribuir e até usar em projeto fechado ou comercial. Só precisa manter os créditos e o texto da licença.</span>
+        </div>
+
+        <h3 data-i18n="canLabel">Você pode:</h3>
+        <ul>
+          <li data-i18n="mit.can1">Usar em projetos pessoais ou comerciais;</li>
+          <li data-i18n="mit.can2">Modificar o código;</li>
+          <li data-i18n="mit.can3">Distribuir o código;</li>
+          <li data-i18n="mit.can4">Usar em projetos fechados;</li>
+          <li data-i18n="mit.can5">Usar em aplicativos, sites, jogos, sistemas, etc.</li>
+        </ul>
+
+        <h3 data-i18n="mustLabel">Você precisa:</h3>
+        <ul>
+          <li data-i18n="mit.must1">Manter os créditos do autor original;</li>
+          <li data-i18n="mit.must2">Manter o texto da licença junto com o código;</li>
+          <li data-i18n="mit.must3">Deixar claro que o código original tem uma licença.</li>
+        </ul>
+
+        <h3 data-i18n="watchLabel">Atenção:</h3>
+        <ul>
+          <li data-i18n="mit.watch1">O autor não dá garantia;</li>
+          <li data-i18n="mit.watch2">Ele não é responsável por problemas causados pelo código.</li>
+        </ul>
+      </div>
+
+      <!-- Apache -->
+      <div class="card">
+        <h2 data-i18n="apache.title">Apache 2.0</h2>
+        <span class="tag permissiva" data-i18n="apache.tag">Permissiva</span>
+
+        <div class="resumo">
+          <strong data-i18n="resumoLabel">Resumo simples:</strong>
+          <span data-i18n="apache.summary"> também é bem permissiva. Você pode usar, modificar e distribuir, inclusive em projetos fechados. Ela também costuma ser usada por trazer termos mais claros sobre patentes.</span>
+        </div>
+
+        <h3 data-i18n="canLabel">Você pode:</h3>
+        <ul>
+          <li data-i18n="apache.can1">Usar comercialmente;</li>
+          <li data-i18n="apache.can2">Modificar o código;</li>
+          <li data-i18n="apache.can3">Distribuir o código;</li>
+          <li data-i18n="apache.can4">Usar em projetos fechados;</li>
+          <li data-i18n="apache.can5">Usar em empresas e produtos.</li>
+        </ul>
+
+        <h3 data-i18n="mustLabel">Você precisa:</h3>
+        <ul>
+          <li data-i18n="apache.must1">Manter os créditos e o texto da licença;</li>
+          <li data-i18n="apache.must2">Manter avisos importantes, se existirem;</li>
+          <li data-i18n="apache.must3">Indicar mudanças feitas, em alguns casos.</li>
+        </ul>
+
+        <h3 data-i18n="watchLabel">Atenção:</h3>
+        <ul>
+          <li data-i18n="apache.watch1">Ela fala sobre patentes, mas é importante entender o contexto do projeto;</li>
+          <li data-i18n="apache.watch2">Não é exatamente igual à MIT, apesar de parecida na prática.</li>
+        </ul>
+      </div>
+
+      <!-- GPL -->
+      <div class="card">
+        <h2 data-i18n="gpl.title">GPL v3</h2>
+        <span class="tag copyleft" data-i18n="gpl.tag">Copyleft</span>
+
+        <div class="resumo">
+          <strong data-i18n="resumoLabel">Resumo simples:</strong>
+          <span data-i18n="gpl.summary"> você pode usar, modificar e distribuir. Mas se distribuir um projeto baseado em GPL, geralmente precisa manter a mesma licença e disponibilizar o código-fonte.</span>
+        </div>
+
+        <h3 data-i18n="canLabel">Você pode:</h3>
+        <ul>
+          <li data-i18n="gpl.can1">Usar comercialmente;</li>
+          <li data-i18n="gpl.can2">Modificar o código;</li>
+          <li data-i18n="gpl.can3">Distribuir o código;</li>
+          <li data-i18n="gpl.can4">Estudar e adaptar o projeto.</li>
+        </ul>
+
+        <h3 data-i18n="mustLabel">Você precisa:</h3>
+        <ul>
+          <li data-i18n="gpl.must1">Manter a mesma licença GPL se distribuir derivados;</li>
+          <li data-i18n="gpl.must2">Disponibilizar o código-fonte ao distribuir;</li>
+          <li data-i18n="gpl.must3">Manter avisos de direitos autorais;</li>
+          <li data-i18n="gpl.must4">Deixar claro o que foi modificado, se necessário.</li>
+        </ul>
+
+        <h3 data-i18n="watchLabel">Atenção:</h3>
+        <ul>
+          <li data-i18n="gpl.watch1">Não é a melhor opção se você quiser fechar o código depois;</li>
+          <li data-i18n="gpl.watch2">Usar GPL pode exigir que o projeto inteiro também seja aberto, dependendo do caso;</li>
+          <li data-i18n="gpl.watch3">Para projetos comerciais fechados, é preciso cuidado.</li>
+        </ul>
+      </div>
+
+      <!-- BSD 2 -->
+      <div class="card">
+        <h2 data-i18n="bsd2.title">BSD 2-Clause</h2>
+        <span class="tag permissiva" data-i18n="bsd2.tag">Permissiva</span>
+
+        <div class="resumo">
+          <strong data-i18n="resumoLabel">Resumo simples:</strong>
+          <span data-i18n="bsd2.summary"> muito parecida com a MIT. Você pode usar bastante, inclusive em projetos fechados. Precisa manter os créditos e o texto da licença.</span>
+        </div>
+
+        <h3 data-i18n="canLabel">Você pode:</h3>
+        <ul>
+          <li data-i18n="bsd2.can1">Usar comercialmente;</li>
+          <li data-i18n="bsd2.can2">Modificar;</li>
+          <li data-i18n="bsd2.can3">Distribuir;</li>
+          <li data-i18n="bsd2.can4">Usar em projeto fechado.</li>
+        </ul>
+
+        <h3 data-i18n="mustLabel">Você precisa:</h3>
+        <ul>
+          <li data-i18n="bsd2.must1">Manter os créditos do autor;</li>
+          <li data-i18n="bsd2.must2">Manter o texto da licença.</li>
+        </ul>
+
+        <h3 data-i18n="watchLabel">Atenção:</h3>
+        <ul>
+          <li data-i18n="bsd2.watch1">O código é fornecido sem garantia.</li>
+        </ul>
+      </div>
+
+      <!-- BSD 3 -->
+      <div class="card">
+        <h2 data-i18n="bsd3.title">BSD 3-Clause</h2>
+        <span class="tag permissiva" data-i18n="bsd3.tag">Permissiva</span>
+
+        <div class="resumo">
+          <strong data-i18n="resumoLabel">Resumo simples:</strong>
+          <span data-i18n="bsd3.summary"> parecida com a BSD 2-Clause, mas tem uma regra extra: normalmente você não pode usar o nome dos autores para promover seu projeto sem permissão.</span>
+        </div>
+
+        <h3 data-i18n="canLabel">Você pode:</h3>
+        <ul>
+          <li data-i18n="bsd3.can1">Usar comercialmente;</li>
+          <li data-i18n="bsd3.can2">Modificar;</li>
+          <li data-i18n="bsd3.can3">Distribuir;</li>
+          <li data-i18n="bsd3.can4">Usar em projeto fechado.</li>
+        </ul>
+
+        <h3 data-i18n="mustLabel">Você precisa:</h3>
+        <ul>
+          <li data-i18n="bsd3.must1">Manter os créditos;</li>
+          <li data-i18n="bsd3.must2">Manter o texto da licença.</li>
+        </ul>
+
+        <h3 data-i18n="watchLabel">Atenção:</h3>
+        <ul>
+          <li data-i18n="bsd3.watch1">Não use o nome dos autores como se eles apoiassem seu projeto;</li>
+          <li data-i18n="bsd3.watch2">Não faça propaganda usando o nome deles sem autorização.</li>
+        </ul>
+      </div>
+
+      <!-- LGPL -->
+      <div class="card">
+        <h2 data-i18n="lgpl.title">LGPL</h2>
+        <span class="tag copyleft" data-i18n="lgpl.tag">Copyleft fraco</span>
+
+        <div class="resumo">
+          <strong data-i18n="resumoLabel">Resumo simples:</strong>
+          <span data-i18n="lgpl.summary"> é muito usada em bibliotecas. Ela permite que a biblioteca seja usada em alguns projetos fechados, mas modificações na biblioteca podem precisar continuar abertas.</span>
+        </div>
+
+        <h3 data-i18n="canLabel">Você pode:</h3>
+        <ul>
+          <li data-i18n="lgpl.can1">Usar a biblioteca em projetos;</li>
+          <li data-i18n="lgpl.can2">Modificar a biblioteca;</li>
+          <li data-i18n="lgpl.can3">Distribuir;</li>
+          <li data-i18n="lgpl.can4">Em alguns casos, usar em projeto fechado.</li>
+        </ul>
+
+        <h3 data-i18n="mustLabel">Você precisa:</h3>
+        <ul>
+          <li data-i18n="lgpl.must1">Manter a licença da biblioteca;</li>
+          <li data-i18n="lgpl.must2">Disponibilizar mudanças feitas na biblioteca, se distribuir;</li>
+          <li data-i18n="lgpl.must3">Permitir que o usuário consiga substituir ou atualizar a biblioteca, dependendo do caso.</li>
+        </ul>
+
+        <h3 data-i18n="watchLabel">Atenção:</h3>
+        <ul>
+          <li data-i18n="lgpl.watch1">LGPL pode ser confusa dependendo do jeito que o programa usa a biblioteca;</li>
+          <li data-i18n="lgpl.watch2">Se for usar em produto comercial, vale estudar melhor.</li>
+        </ul>
+      </div>
+
+      <!-- MPL -->
+      <div class="card">
+        <h2 data-i18n="mpl.title">MPL 2.0</h2>
+        <span class="tag copyleft" data-i18n="mpl.tag">Copyleft parcial</span>
+
+        <div class="resumo">
+          <strong data-i18n="resumoLabel">Resumo simples:</strong>
+          <span data-i18n="mpl.summary"> é um meio-termo. Os arquivos originais ou modificados sob MPL continuam abertos, mas pode ser possível combinar com outros códigos.</span>
+        </div>
+
+        <h3 data-i18n="canLabel">Você pode:</h3>
+        <ul>
+          <li data-i18n="mpl.can1">Usar comercialmente;</li>
+          <li data-i18n="mpl.can2">Modificar;</li>
+          <li data-i18n="mpl.can3">Distribuir;</li>
+          <li data-i18n="mpl.can4">Combinar com outros códigos, dependendo do caso.</li>
+        </ul>
+
+        <h3 data-i18n="mustLabel">Você precisa:</h3>
+        <ul>
+          <li data-i18n="mpl.must1">Manter os arquivos sob MPL abertos;</li>
+          <li data-i18n="mpl.must2">Manter avisos de licença;</li>
+          <li data-i18n="mpl.must3">Disponibilizar mudanças feitas nesses arquivos.</li>
+        </ul>
+
+        <h3 data-i18n="watchLabel">Atenção:</h3>
+        <ul>
+          <li data-i18n="mpl.watch1">Não é tão simples quanto MIT;</li>
+          <li data-i18n="mpl.watch2">Não é tão forte quanto GPL em alguns casos.</li>
+        </ul>
+      </div>
+
+      <!-- Unlicense -->
+      <div class="card">
+        <h2 data-i18n="unlicense.title">Unlicense</h2>
+        <span class="tag publico" data-i18n="unlicense.tag">Domínio público</span>
+
+        <div class="resumo">
+          <strong data-i18n="resumoLabel">Resumo simples:</strong>
+          <span data-i18n="unlicense.summary"> a ideia é deixar o código o mais livre possível. Em geral, você pode usar sem precisar dar crédito ou manter licença.</span>
+        </div>
+
+        <h3 data-i18n="canLabel">Você pode:</h3>
+        <ul>
+          <li data-i18n="unlicense.can1">Usar livremente;</li>
+          <li data-i18n="unlicense.can2">Modificar;</li>
+          <li data-i18n="unlicense.can3">Distribuir;</li>
+          <li data-i18n="unlicense.can4">Usar em projeto fechado;</li>
+          <li data-i18n="unlicense.can5">Usar comercialmente.</li>
+        </ul>
+
+        <h3 data-i18n="mustLabel">Você precisa:</h3>
+        <ul>
+          <li data-i18n="unlicense.must1">Em tese, quase nada;</li>
+          <li data-i18n="unlicense.must2">Não precisa manter créditos, dependendo da situação.</li>
+        </ul>
+
+        <h3 data-i18n="watchLabel">Atenção:</h3>
+        <ul>
+          <li data-i18n="unlicense.watch1">Em alguns países, a ideia de “domínio público” pode ser mais complicada;</li>
+          <li data-i18n="unlicense.watch2">Para projetos sérios, algumas pessoas preferem MIT ou CC0.</li>
+        </ul>
+      </div>
+
+      <!-- Creative Commons -->
+      <div class="card">
+        <h2 data-i18n="cc.title">Creative Commons</h2>
+        <span class="tag variavel" data-i18n="cc.tag">Variável</span>
+
+        <div class="resumo">
+          <strong data-i18n="resumoLabel">Resumo simples:</strong>
+          <span data-i18n="cc.summary"> é mais usada para textos, imagens, músicas, vídeos e outros conteúdos. Existem vários tipos. Alguns pedem crédito, outros proíbem uso comercial, outros exigem manter a mesma licença.</span>
+        </div>
+
+        <h3 data-i18n="ccTypes">Tipos comuns:</h3>
+        <ul>
+          <li data-i18n="cc.type1"><strong>CC BY:</strong> pode usar, mas precisa dar crédito;</li>
+          <li data-i18n="cc.type2"><strong>CC BY-SA:</strong> precisa dar crédito e manter a mesma licença;</li>
+          <li data-i18n="cc.type3"><strong>CC BY-NC:</strong> precisa dar crédito e não pode usar comercialmente;</li>
+          <li data-i18n="cc.type4"><strong>CC BY-ND:</strong> pode usar, mas geralmente não pode modificar;</li>
+          <li data-i18n="cc.type5"><strong>CC0:</strong> tenta colocar a obra em domínio público.</li>
+        </ul>
+
+        <h3 data-i18n="mustLabel">Você precisa:</h3>
+        <ul>
+          <li data-i18n="cc.must1">Ler exatamente qual versão Creative Commons está sendo usada;</li>
+          <li data-i18n="cc.must2">Respeitar se ela pede crédito, proíbe uso comercial ou exige mesma licença.</li>
+        </ul>
+
+        <h3 data-i18n="watchLabel">Atenção:</h3>
+        <ul>
+          <li data-i18n="cc.watch1">Nem toda Creative Commons é igual;</li>
+          <li data-i18n="cc.watch2">Para código, normalmente MIT, BSD, Apache ou GPL são mais comuns.</li>
+        </ul>
+      </div>
+
+    </section>
+
+    <section class="tabela">
+      <h2 data-i18n="tableTitle">Comparação rápida</h2>
+
+      <table>
+        <tr>
+          <th data-i18n="th.license">Licença</th>
+          <th data-i18n="th.commercial">Pode usar comercialmente?</th>
+          <th data-i18n="th.modify">Pode modificar?</th>
+          <th data-i18n="th.close">Pode fechar o código?</th>
+          <th data-i18n="th.credit">Precisa manter créditos/licença?</th>
+        </tr>
+
+        <tr>
+          <td>MIT</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+        </tr>
+
+        <tr>
+          <td>Apache 2.0</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+        </tr>
+
+        <tr>
+          <td>GPL v3</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="gpl.close">Não, se distribuir derivado</td>
+          <td data-i18n="yes">Sim</td>
+        </tr>
+
+        <tr>
+          <td>BSD 2-Clause</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+        </tr>
+
+        <tr>
+          <td>BSD 3-Clause</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+        </tr>
+
+        <tr>
+          <td>LGPL</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="depends">Depende do uso</td>
+          <td data-i18n="yes">Sim</td>
+        </tr>
+
+        <tr>
+          <td>MPL 2.0</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="partial">Parcialmente</td>
+          <td data-i18n="yes">Sim</td>
+        </tr>
+
+        <tr>
+          <td>Unlicense</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="yes">Sim</td>
+          <td data-i18n="no">Normalmente não</td>
+        </tr>
+
+        <tr>
+          <td>Creative Commons</td>
+          <td data-i18n="dependsV">Depende da versão</td>
+          <td data-i18n="dependsV">Depende da versão</td>
+          <td data-i18n="dependsV">Depende da versão</td>
+          <td data-i18n="dependsV">Depende da versão</td>
+        </tr>
+      </table>
+    </section>
+
+  </main>
+
+  <footer>
+    <p data-i18n="footer1">Feito para fins educativos. Para decisões legais importantes, consulte um advogado.</p>
+    <p data-i18n="footer2">Feito com 💙 por <a href="https://github.com/akiradv" target="_blank" rel="noopener">Akira Dev</a></p>
+  </footer>
+
+  <script>
+    // ===== Traduções =====
+    const translations = {
+      pt: {
+        pageTitle: "O que cada licença faz?",
+        title: "O que cada licença faz?",
+        subtitle: "Este site explica de forma simples o que você pode fazer com códigos ou conteúdos que usam diferentes licenças.",
+        warningTitle: "Aviso:",
+        warningText: "este site é apenas educativo e não substitui aconselhamento jurídico. Se for um caso sério, procure um advogado.",
+        introTitle: "Como entender as licenças",
+        intro1: 'Uma licença diz o que você <strong>pode</strong> ou <strong>não pode</strong> fazer com um código, projeto ou conteúdo.',
+        intro2: "Por exemplo: algumas licenças deixam você usar, modificar e até vender. Porém, mesmo assim, você pode precisar manter os créditos do autor e o texto da licença.",
+        leg1Title: "Permissiva",
+        leg1Text: "Costuma deixar usar quase tudo, inclusive em projetos fechados.",
+        leg2Title: "Copyleft",
+        leg2Text: "Se você modificar e distribuir, geralmente precisa manter o código aberto.",
+        leg3Title: "Domínio público",
+        leg3Text: "A ideia é liberar ao máximo, quase sem obrigações.",
+        leg4Title: "Variável",
+        leg4Text: "Depende da versão da licença, como acontece no Creative Commons.",
+        searchPlaceholder: "Buscar licença... ex: MIT, GPL, Apache",
+        resumoLabel: "Resumo simples:",
+        canLabel: "Você pode:",
+        mustLabel: "Você precisa:",
+        watchLabel: "Atenção:",
+        ccTypes: "Tipos comuns:",
+        tableTitle: "Comparação rápida",
+        "th.license": "Licença",
+        "th.commercial": "Pode usar comercialmente?",
+        "th.modify": "Pode modificar?",
+        "th.close": "Pode fechar o código?",
+        "th.credit": "Precisa manter créditos/licença?",
+        yes: "Sim",
+        no: "Normalmente não",
+        depends: "Depende do uso",
+        partial: "Parcialmente",
+        dependsV: "Depende da versão",
+        "gpl.close": "Não, se distribuir derivado",
+        footer1: "Feito para fins educativos. Para decisões legais importantes, consulte um advogado.",
+        footer2: 'Feito com 💙 por <a href="https://github.com/akiradv" target="_blank" rel="noopener">Akira Dev</a>',
+        "mit.title": "Licença MIT",
+        "mit.tag": "Permissiva",
+        "mit.summary": " você pode usar, modificar, distribuir e até usar em projeto fechado ou comercial. Só precisa manter os créditos e o texto da licença.",
+        "mit.can1": "Usar em projetos pessoais ou comerciais;",
+        "mit.can2": "Modificar o código;",
+        "mit.can3": "Distribuir o código;",
+        "mit.can4": "Usar em projetos fechados;",
+        "mit.can5": "Usar em aplicativos, sites, jogos, sistemas, etc.",
+        "mit.must1": "Manter os créditos do autor original;",
+        "mit.must2": "Manter o texto da licença junto com o código;",
+        "mit.must3": "Deixar claro que o código original tem uma licença.",
+        "mit.watch1": "O autor não dá garantia;",
+        "mit.watch2": "Ele não é responsável por problemas causados pelo código.",
+        "apache.title": "Apache 2.0",
+        "apache.tag": "Permissiva",
+        "apache.summary": " também é bem permissiva. Você pode usar, modificar e distribuir, inclusive em projetos fechados. Ela também costuma ser usada por trazer termos mais claros sobre patentes.",
+        "apache.can1": "Usar comercialmente;",
+        "apache.can2": "Modificar o código;",
+        "apache.can3": "Distribuir o código;",
+        "apache.can4": "Usar em projetos fechados;",
+        "apache.can5": "Usar em empresas e produtos.",
+        "apache.must1": "Manter os créditos e o texto da licença;",
+        "apache.must2": "Manter avisos importantes, se existirem;",
+        "apache.must3": "Indicar mudanças feitas, em alguns casos.",
+        "apache.watch1": "Ela fala sobre patentes, mas é importante entender o contexto do projeto;",
+        "apache.watch2": "Não é exatamente igual à MIT, apesar de parecida na prática.",
+        "gpl.title": "GPL v3",
+        "gpl.tag": "Copyleft",
+        "gpl.summary": " você pode usar, modificar e distribuir. Mas se distribuir um projeto baseado em GPL, geralmente precisa manter a mesma licença e disponibilizar o código-fonte.",
+        "gpl.can1": "Usar comercialmente;",
+        "gpl.can2": "Modificar o código;",
+        "gpl.can3": "Distribuir o código;",
+        "gpl.can4": "Estudar e adaptar o projeto.",
+        "gpl.must1": "Manter a mesma licença GPL se distribuir derivados;",
+        "gpl.must2": "Disponibilizar o código-fonte ao distribuir;",
+        "gpl.must3": "Manter avisos de direitos autorais;",
+        "gpl.must4": "Deixar claro o que foi modificado, se necessário.",
+        "gpl.watch1": "Não é a melhor opção se você quiser fechar o código depois;",
+        "gpl.watch2": "Usar GPL pode exigir que o projeto inteiro também seja aberto, dependendo do caso;",
+        "gpl.watch3": "Para projetos comerciais fechados, é preciso cuidado.",
+        "bsd2.title": "BSD 2-Clause",
+        "bsd2.tag": "Permissiva",
+        "bsd2.summary": " muito parecida com a MIT. Você pode usar bastante, inclusive em projetos fechados. Precisa manter os créditos e o texto da licença.",
+        "bsd2.can1": "Usar comercialmente;",
+        "bsd2.can2": "Modificar;",
+        "bsd2.can3": "Distribuir;",
+        "bsd2.can4": "Usar em projeto fechado.",
+        "bsd2.must1": "Manter os créditos do autor;",
+        "bsd2.must2": "Manter o texto da licença.",
+        "bsd2.watch1": "O código é fornecido sem garantia.",
+        "bsd3.title": "BSD 3-Clause",
+        "bsd3.tag": "Permissiva",
+        "bsd3.summary": " parecida com a BSD 2-Clause, mas tem uma regra extra: normalmente você não pode usar o nome dos autores para promover seu projeto sem permissão.",
+        "bsd3.can1": "Usar comercialmente;",
+        "bsd3.can2": "Modificar;",
+        "bsd3.can3": "Distribuir;",
+        "bsd3.can4": "Usar em projeto fechado.",
+        "bsd3.must1": "Manter os créditos;",
+        "bsd3.must2": "Manter o texto da licença.",
+        "bsd3.watch1": "Não use o nome dos autores como se eles apoiassem seu projeto;",
+        "bsd3.watch2": "Não faça propaganda usando o nome deles sem autorização.",
+        "lgpl.title": "LGPL",
+        "lgpl.tag": "Copyleft fraco",
+        "lgpl.summary": " é muito usada em bibliotecas. Ela permite que a biblioteca seja usada em alguns projetos fechados, mas modificações na biblioteca podem precisar continuar abertas.",
+        "lgpl.can1": "Usar a biblioteca em projetos;",
+        "lgpl.can2": "Modificar a biblioteca;",
+        "lgpl.can3": "Distribuir;",
+        "lgpl.can4": "Em alguns casos, usar em projeto fechado.",
+        "lgpl.must1": "Manter a licença da biblioteca;",
+        "lgpl.must2": "Disponibilizar mudanças feitas na biblioteca, se distribuir;",
+        "lgpl.must3": "Permitir que o usuário consiga substituir ou atualizar a biblioteca, dependendo do caso.",
+        "lgpl.watch1": "LGPL pode ser confusa dependendo do jeito que o programa usa a biblioteca;",
+        "lgpl.watch2": "Se for usar em produto comercial, vale estudar melhor.",
+        "mpl.title": "MPL 2.0",
+        "mpl.tag": "Copyleft parcial",
+        "mpl.summary": " é um meio-termo. Os arquivos originais ou modificados sob MPL continuam abertos, mas pode ser possível combinar com outros códigos.",
+        "mpl.can1": "Usar comercialmente;",
+        "mpl.can2": "Modificar;",
+        "mpl.can3": "Distribuir;",
+        "mpl.can4": "Combinar com outros códigos, dependendo do caso.",
+        "mpl.must1": "Manter os arquivos sob MPL abertos;",
+        "mpl.must2": "Manter avisos de licença;",
+        "mpl.must3": "Disponibilizar mudanças feitas nesses arquivos.",
+        "mpl.watch1": "Não é tão simples quanto MIT;",
+        "mpl.watch2": "Não é tão forte quanto GPL em alguns casos.",
+        "unlicense.title": "Unlicense",
+        "unlicense.tag": "Domínio público",
+        "unlicense.summary": " a ideia é deixar o código o mais livre possível. Em geral, você pode usar sem precisar dar crédito ou manter licença.",
+        "unlicense.can1": "Usar livremente;",
+        "unlicense.can2": "Modificar;",
+        "unlicense.can3": "Distribuir;",
+        "unlicense.can4": "Usar em projeto fechado;",
+        "unlicense.can5": "Usar comercialmente.",
+        "unlicense.must1": "Em tese, quase nada;",
+        "unlicense.must2": "Não precisa manter créditos, dependendo da situação.",
+        "unlicense.watch1": "Em alguns países, a ideia de “domínio público” pode ser mais complicada;",
+        "unlicense.watch2": "Para projetos sérios, algumas pessoas preferem MIT ou CC0.",
+        "cc.title": "Creative Commons",
+        "cc.tag": "Variável",
+        "cc.summary": " é mais usada para textos, imagens, músicas, vídeos e outros conteúdos. Existem vários tipos. Alguns pedem crédito, outros proíbem uso comercial, outros exigem manter a mesma licença.",
+        "cc.type1": "<strong>CC BY:</strong> pode usar, mas precisa dar crédito;",
+        "cc.type2": "<strong>CC BY-SA:</strong> precisa dar crédito e manter a mesma licença;",
+        "cc.type3": "<strong>CC BY-NC:</strong> precisa dar crédito e não pode usar comercialmente;",
+        "cc.type4": "<strong>CC BY-ND:</strong> pode usar, mas geralmente não pode modificar;",
+        "cc.type5": "<strong>CC0:</strong> tenta colocar a obra em domínio público.",
+        "cc.must1": "Ler exatamente qual versão Creative Commons está sendo usada;",
+        "cc.must2": "Respeitar se ela pede crédito, proíbe uso comercial ou exige mesma licença.",
+        "cc.watch1": "Nem toda Creative Commons é igual;",
+        "cc.watch2": "Para código, normalmente MIT, BSD, Apache ou GPL são mais comuns."
+      },
+      en: {
+        pageTitle: "What does each license do?",
+        title: "What does each license do?",
+        subtitle: "This site explains in a simple way what you can do with code or content that uses different licenses.",
+        warningTitle: "Warning:",
+        warningText: "this site is educational only and does not replace legal advice. If it's a serious case, consult a lawyer.",
+        introTitle: "How to understand licenses",
+        intro1: 'A license tells you what you <strong>can</strong> or <strong>cannot</strong> do with a code, project or content.',
+        intro2: "For example: some licenses let you use, modify and even sell. But even so, you may still need to keep the author's credits and the license text.",
+        leg1Title: "Permissive",
+        leg1Text: "Usually lets you use almost everything, including in closed-source projects.",
+        leg2Title: "Copyleft",
+        leg2Text: "If you modify and distribute, you usually have to keep the code open.",
+        leg3Title: "Public domain",
+        leg3Text: "The idea is to release as much as possible, with almost no obligations.",
+        leg4Title: "Variable",
+        leg4Text: "It depends on the license version, like with Creative Commons.",
+        searchPlaceholder: "Search license... e.g. MIT, GPL, Apache",
+        resumoLabel: "Simple summary:",
+        canLabel: "You can:",
+        mustLabel: "You must:",
+        watchLabel: "Watch out:",
+        ccTypes: "Common types:",
+        tableTitle: "Quick comparison",
+        "th.license": "License",
+        "th.commercial": "Can use commercially?",
+        "th.modify": "Can modify?",
+        "th.close": "Can close the code?",
+        "th.credit": "Must keep credits/license?",
+        yes: "Yes",
+        no: "Usually no",
+        depends: "Depends on use",
+        partial: "Partially",
+        dependsV: "Depends on version",
+        "gpl.close": "No, if distributing derivative",
+        footer1: "Made for educational purposes. For important legal decisions, consult a lawyer.",
+        footer2: 'Made with 💙 by <a href="https://github.com/akiradv" target="_blank" rel="noopener">Akira Dev</a>',
+        "mit.title": "MIT License",
+        "mit.tag": "Permissive",
+        "mit.summary": " you can use, modify, distribute and even use in closed or commercial projects. You just need to keep the credits and the license text.",
+        "mit.can1": "Use in personal or commercial projects;",
+        "mit.can2": "Modify the code;",
+        "mit.can3": "Distribute the code;",
+        "mit.can4": "Use in closed-source projects;",
+        "mit.can5": "Use in apps, websites, games, systems, etc.",
+        "mit.must1": "Keep the original author's credits;",
+        "mit.must2": "Keep the license text with the code;",
+        "mit.must3": "Make it clear that the original code has a license.",
+        "mit.watch1": "The author gives no warranty;",
+        "mit.watch2": "They are not responsible for problems caused by the code.",
+        "apache.title": "Apache 2.0",
+        "apache.tag": "Permissive",
+        "apache.summary": " also very permissive. You can use, modify and distribute, including in closed projects. It's also commonly used because it has clearer terms about patents.",
+        "apache.can1": "Use commercially;",
+        "apache.can2": "Modify the code;",
+        "apache.can3": "Distribute the code;",
+        "apache.can4": "Use in closed-source projects;",
+        "apache.can5": "Use in companies and products.",
+        "apache.must1": "Keep credits and license text;",
+        "apache.must2": "Keep important notices, if any;",
+        "apache.must3": "Indicate changes made, in some cases.",
+        "apache.watch1": "It talks about patents, but it's important to understand the project's context;",
+        "apache.watch2": "It's not exactly the same as MIT, even though similar in practice.",
+        "gpl.title": "GPL v3",
+        "gpl.tag": "Copyleft",
+        "gpl.summary": " you can use, modify and distribute. But if you distribute a project based on GPL, you usually have to keep the same license and make the source code available.",
+        "gpl.can1": "Use commercially;",
+        "gpl.can2": "Modify the code;",
+        "gpl.can3": "Distribute the code;",
+        "gpl.can4": "Study and adapt the project.",
+        "gpl.must1": "Keep the same GPL license if distributing derivatives;",
+        "gpl.must2": "Make the source code available when distributing;",
+        "gpl.must3": "Keep copyright notices;",
+        "gpl.must4": "Make clear what was changed, if needed.",
+        "gpl.watch1": "Not the best option if you want to close the code later;",
+        "gpl.watch2": "Using GPL may require the whole project to be open too, depending on the case;",
+        "gpl.watch3": "For closed commercial projects, be careful.",
+        "bsd2.title": "BSD 2-Clause",
+        "bsd2.tag": "Permissive",
+        "bsd2.summary": " very similar to MIT. You can use it a lot, including in closed projects. You need to keep the credits and the license text.",
+        "bsd2.can1": "Use commercially;",
+        "bsd2.can2": "Modify;",
+        "bsd2.can3": "Distribute;",
+        "bsd2.can4": "Use in closed-source projects.",
+        "bsd2.must1": "Keep the author's credits;",
+        "bsd2.must2": "Keep the license text.",
+        "bsd2.watch1": "The code comes with no warranty.",
+        "bsd3.title": "BSD 3-Clause",
+        "bsd3.tag": "Permissive",
+        "bsd3.summary": " similar to BSD 2-Clause, but with an extra rule: normally you cannot use the authors' names to promote your project without permission.",
+        "bsd3.can1": "Use commercially;",
+        "bsd3.can2": "Modify;",
+        "bsd3.can3": "Distribute;",
+        "bsd3.can4": "Use in closed-source projects.",
+        "bsd3.must1": "Keep credits;",
+        "bsd3.must2": "Keep the license text.",
+        "bsd3.watch1": "Don't use the authors' names as if they endorsed your project;",
+        "bsd3.watch2": "Don't advertise using their names without authorization.",
+        "lgpl.title": "LGPL",
+        "lgpl.tag": "Weak copyleft",
+        "lgpl.summary": " very used in libraries. It allows the library to be used in some closed projects, but changes to the library may need to stay open.",
+        "lgpl.can1": "Use the library in projects;",
+        "lgpl.can2": "Modify the library;",
+        "lgpl.can3": "Distribute;",
+        "lgpl.can4": "In some cases, use in closed-source projects.",
+        "lgpl.must1": "Keep the library's license;",
+        "lgpl.must2": "Make changes to the library available, if distributing;",
+        "lgpl.must3": "Allow the user to replace or update the library, depending on the case.",
+        "lgpl.watch1": "LGPL can be confusing depending on how the program uses the library;",
+        "lgpl.watch2": "If using in a commercial product, it's worth studying more.",
+        "mpl.title": "MPL 2.0",
+        "mpl.tag": "Partial copyleft",
+        "mpl.summary": " it's a middle ground. Original or modified files under MPL stay open, but it may be possible to combine with other code.",
+        "mpl.can1": "Use commercially;",
+        "mpl.can2": "Modify;",
+        "mpl.can3": "Distribute;",
+        "mpl.can4": "Combine with other code, depending on the case.",
+        "mpl.must1": "Keep files under MPL open;",
+        "mpl.must2": "Keep license notices;",
+        "mpl.must3": "Make changes to those files available.",
+        "mpl.watch1": "Not as simple as MIT;",
+        "mpl.watch2": "Not as strong as GPL in some cases.",
+        "unlicense.title": "Unlicense",
+        "unlicense.tag": "Public domain",
+        "unlicense.summary": " the idea is to make the code as free as possible. In general, you can use it without needing to give credit or keep a license.",
+        "unlicense.can1": "Use freely;",
+        "unlicense.can2": "Modify;",
+        "unlicense.can3": "Distribute;",
+        "unlicense.can4": "Use in closed-source projects;",
+        "unlicense.can5": "Use commercially.",
+        "unlicense.must1": "In theory, almost nothing;",
+        "unlicense.must2": "No need to keep credits, depending on the situation.",
+        "unlicense.watch1": "In some countries, the idea of “public domain” can be more complicated;",
+        "unlicense.watch2": "For serious projects, some people prefer MIT or CC0.",
+        "cc.title": "Creative Commons",
+        "cc.tag": "Variable",
+        "cc.summary": " more used for texts, images, music, videos and other content. There are several types. Some require credit, others forbid commercial use, others require keeping the same license.",
+        "cc.type1": "<strong>CC BY:</strong> can use, but must give credit;",
+        "cc.type2": "<strong>CC BY-SA:</strong> must give credit and keep the same license;",
+        "cc.type3": "<strong>CC BY-NC:</strong> must give credit and cannot use commercially;",
+        "cc.type4": "<strong>CC BY-ND:</strong> can use, but generally cannot modify;",
+        "cc.type5": "<strong>CC0:</strong> tries to put the work in the public domain.",
+        "cc.must1": "Read exactly which Creative Commons version is being used;",
+        "cc.must2": "Respect if it asks for credit, forbids commercial use or requires the same license.",
+        "cc.watch1": "Not every Creative Commons is the same;",
+        "cc.watch2": "For code, MIT, BSD, Apache or GPL are usually more common."
+      }
+    };
+
+    // ===== Aplicar tradução =====
+    function applyLanguage(lang) {
+      const dict = translations[lang];
+      if (!dict) return;
+
+      // Troca textos
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+
+      // Troca placeholders
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (dict[key] !== undefined) {
+          el.placeholder = dict[key];
+        }
+      });
+
+      // Atualiza lang do html
+      document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+
+      // Atualiza título da aba
+      document.title = dict.pageTitle;
+
+      // Atualiza estado dos botões
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      // Salva no localStorage
+      localStorage.setItem("preferredLang", lang);
+    }
+
+    // ===== Eventos =====
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.dataset.lang);
+      });
+    });
+
+    // ===== Busca =====
+    const input = document.getElementById("busca");
+    const cards = document.querySelectorAll(".card");
+
+    input.addEventListener("input", function () {
+      const termo = input.value.toLowerCase();
+      cards.forEach(card => {
+        const texto = card.textContent.toLowerCase();
+        card.style.display = texto.includes(termo) ? "block" : "none";
+      });
+    });
+
+    // ===== Inicialização =====
+    (function init() {
+      const saved = localStorage.getItem("preferredLang");
+      if (saved === "pt" || saved === "en") {
+        applyLanguage(saved);
+      } else {
+        // Detecta idioma do navegador
+        const browserLang = (navigator.language || "pt-BR").toLowerCase();
+        if (browserLang.startsWith("pt")) {
+          applyLanguage("pt");
+        } else {
+          applyLanguage("en");
+        }
+      }
+    })();
+  </script>
+
+</body>
+</html>
